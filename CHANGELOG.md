@@ -1,8 +1,24 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/escape-room-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.1-alpha - 2026-12-01
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.4, the minor version of its main branch and no earlier
+  one, so that the package installs on its own beside that bundle.
+
+### Security
+
+- Requires `tilttek/escape-room` 0.1.1-alpha, which no longer accepts the vulnerable versions of its own dependencies;
+  earlier versions are no longer accepted.
+- Requires `tilttek/puzzle-builder` 0.1.1-alpha, whose `Progress::fromArray()` refuses moves that could not have been
+  played; earlier versions are no longer accepted.
 
 ## 0.2.0-alpha - 2026-11-25
 
