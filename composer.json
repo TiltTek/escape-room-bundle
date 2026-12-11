@@ -43,7 +43,7 @@
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/orm": "^3.8",
-        "phil/privacy-bundle": "^0.4@dev",
+        "phil/privacy-bundle": "^0.5@dev",
         "phil/reservation": "^0.1@dev",
         "phil/ux-kit": ">=0.5.0-alpha <1.0",
         "phpunit/phpunit": "^13.4",
@@ -61,7 +61,7 @@
         "symfony/scheduler": "^8.2",
         "symfony/translation": "^8.2",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-twig-component": "^3.8",
+        "symfony/ux-twig-component": "^3.9",
         "symfony/yaml": "^8.2"
     },
     "suggest": {

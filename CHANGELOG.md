@@ -6,6 +6,24 @@ All notable changes to `tilttek/escape-room-bundle` will be documented in this f
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-11
+
+### Security
+
+- Requires Symfony UX 3.9 (`symfony/ux-twig-component`), for its hardening of the requests the components answer;
+  earlier versions are no longer accepted.
+
+### Added
+
+- `GameStore::claimExpiry()` takes the deadline away from a game whose countdown still runs, by a conditional write,
+  and says whether it did. An implementation of the application's own adds it.
+
+### Changed
+
+- `GameDesk::expire()` claims the game's deadline before it ends the game: when two runs end the same game at once —
+  two workers without a shared lock, the command beside the schedule —, only the one whose claim lands dispatches
+  `GameFinished` and tells the screens `finish`.
+
 ## 0.2.2-alpha - 2026-12-02
 
 ### Changed

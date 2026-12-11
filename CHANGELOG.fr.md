@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=014776e75d474bafe5ecc670c518b08b3c3a0c0e3e87171b91f55254e7ffa631 -->
+<!-- phil-dev source-sha256=7d05b875cafbdb2061d5929dcb8c9b5fab69584453967a03ab95992eec7ffa3f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,25 @@ Tous les changements notables de `tilttek/escape-room-bundle` sont consignés da
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-11
 
-La prochaine version est la 0.2.2-alpha.
+### Sécurité
+
+- Exige Symfony UX 3.9 (`symfony/ux-twig-component`), pour son durcissement des requêtes auxquelles les composants
+  répondent ; les versions antérieures ne sont plus acceptées.
+
+### Ajouté
+
+- `GameStore::claimExpiry()` retire l'échéance d'une partie dont la minuterie tourne encore, par une écriture
+  conditionnelle, et dit s'il l'a fait. Une implémentation propre à l'application l'ajoute.
+
+### Modifié
+
+- `GameDesk::expire()` réserve l'échéance de la partie avant d'y mettre fin : quand deux exécutions mettent fin à la
+  même partie en même temps — deux *workers* sans verrou partagé, la commande à côté de la planification —, seule celle
+  dont la réservation aboutit distribue `GameFinished` et envoie `finish` aux écrans.
+
+## 0.2.2-alpha - 2026-12-02
 
 ### Modifié
 
@@ -17,8 +33,8 @@ La prochaine version est la 0.2.2-alpha.
   `process_only_last_missed_run: true` à `scheduler.schedules.tilttek_escape_room` de Symfony 8.2, pour qu'un *worker* qui
   redémarre reprenne où le précédent s'est arrêté, envoie en une seule les exécutions manquées entre-temps et tourne
   sous le verrou `scheduler_tilttek_escape_room` de `lock.factory` quand ce service existe. La configuration
-  `scheduler.schedules.tilttek_escape_room` de l'application passe par-dessus ces options ; la doc dit comment partager le bassin et
-  le verrou entre des hôtes.
+  `scheduler.schedules.tilttek_escape_room` de l'application passe par-dessus ces options ; la doc dit comment
+  partager le bassin et le verrou entre des hôtes.
 
 ## 0.2.1-alpha - 2026-12-01
 
