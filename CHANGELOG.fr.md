@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7d05b875cafbdb2061d5929dcb8c9b5fab69584453967a03ab95992eec7ffa3f -->
+<!-- phil-dev source-sha256=c914acee07399d2f49acc652616d3259df0d86ca716c9daa45e000cd456cc13f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,65 @@
 Tous les changements notables de `tilttek/escape-room-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-16
+
+`GameStore` et `ResultStore` changent, `tilttek_escape_room_game` gagne une
+colonne, et les sujets Mercure changent de nom à chaque période ; voyez [Mettre à niveau](doc/fr/upgrading.md).
+
+### Sécurité
+
+- Un coup ne réécrit la partie qu'à la révision où il l'a lue : `GameStore::update()` aboutit par une seule requête
+  conditionnée par la révision, et un coup qui a perdu la course est refusé par `DeskRefused::moved()` au lieu d'écrire
+  sur la partie un état lu avant. La fin d'une partie, ou un consentement, lus avant un retrait ne publient plus le
+  résultat de nouveau (audit T-16), deux consentements ne laissent plus le résultat public quand la partie est privée
+  (audit T-22), et un consentement lu avant un effacement ne ramène plus la partie ni son résultat (audit T-54).
+- Un résultat est une copie de sa partie à une révision, consentement compris : `ResultStore::record()` l'écrit, dans
+  une transaction qui verrouille la ligne de la partie, seulement tant que la partie est à cette révision, pour que le
+  classement lise le consentement qu'a écrit le dernier coup (audit T-16, T-22, T-54).
+- `expire()`, dont la réclamation ne peut se faire deux fois, rejoue la fin sur la partie telle qu'elle est écrite quand
+  un autre coup l'a écrite après la réclamation, trois fois au plus.
+- Les parties gardées dans Doctrine comptent leurs propositions dans un magasin que lit chaque *worker* : sans
+  `symfony/rate-limiter`, le conteneur n'est pas construit à moins que `guess_limiter` nomme un limiteur ; le compte en
+  mémoire reste pour les parties en mémoire (audit T-66).
+- Le classement est servi `no-store`, au lieu de public pendant une minute : un résultat dont l'équipe a retiré son
+  consentement le quitte à la lecture suivante (audit T-69).
+- Le sujet d'une partie finit par le numéro de sa période, longue de `mercure.subscription_lifetime` secondes, 300 par
+  défaut ; un coup va au sujet de la période où il est joué, et le jeton d'un abonnement expire avec sa période. Les
+  contrôleurs Stimulus renouvellent l'abonnement par `GET /escape-room/screen/{game}/subscription`, qui demande de
+  nouveau à `EscapeRoomAccess` : un spectateur qui a perdu le droit de regarder cesse d'apprendre les coups en une durée
+  au plus, quoi que fasse le hub d'une connexion déjà ouverte (audit T-81).
+- La version de l'écran d'indices est tirée de ce qu'il montre seulement, sa minuterie à part : un spectateur ne peut
+  plus y lire le moment où l'équipe propose. La console garde une version de tout l'état (audit T-84).
+- Exige `symfony/http-foundation`, `symfony/http-kernel` et `symfony/routing` en 8.2.2 : les versions de sécurité de
+  Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés :
+  `symfony/http-foundation` `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé),
+  `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267` ;
+  `symfony/http-kernel` `CVE-2026-149617` (élevé), `CVE-2026-149618`, `CVE-2026-149623`, `CVE-2026-149630`,
+  `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et `CVE-2026-151743` ; `symfony/routing` `CVE-2026-149619`,
+  `CVE-2026-149620` et `CVE-2026-149621`.
+
+### Ajouté
+
+- `GameStore::create()`, `GameStore::update()`, `Contract\GameRecord`, `StoredGame::$revision` et
+  `DeskRefused::moved()`.
+- La route `tilttek_escape_room_screen_subscription`, l'option `mercure.subscription_lifetime`,
+  `EscapeRoomTopics::expiresAt()`, `ScreenSubscriptions::renewIn()`, `Views::console()`, et les valeurs `renew-url` et
+  `renew-in` des contrôleurs Stimulus.
+- La colonne `revision` de `tilttek_escape_room_game`.
+
+### Modifié
+
+- `GameStore::find()` rend un `GameRecord` ; `GameStore::eraseTeam()` fait avancer la révision des parties qu'il change.
+- `ResultStore::record()` prend la révision de la partie ; `InMemoryResultStore` prend le magasin des parties.
+- `EscapeRoomTopics::topic()` prend le moment ; `MercureScreenPublisher` et `ScreenSubscriptions` prennent une horloge.
+- `ConsentController` répond 409 à un choix envoyé pendant qu'un autre coup écrivait la partie.
+- Les dépendances de développement prennent `phil/privacy-bundle` 0.6, la version mineure publiée le 2026-12-11, et
+  aucune plus ancienne.
+
+### Retiré
+
+- `GameStore::save()` et `ResultStore::consent()` : un consentement réécrit le résultat avec la partie.
 
 ## 0.3.0-alpha - 2026-12-11
 
