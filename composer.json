@@ -36,8 +36,8 @@
         "symfony/routing": "^8.2.2",
         "symfony/security-csrf": "^8.2",
         "symfony/service-contracts": "^3.8",
-        "tilttek/escape-room": "^0.1.1@dev",
-        "tilttek/puzzle-builder": "^0.1.1@dev",
+        "tilttek/escape-room": "^0.1.1@dev || ^0.2@dev",
+        "tilttek/puzzle-builder": "^0.1.1@dev || ^0.2@dev",
         "twig/twig": "^3.31.1"
     },
     "require-dev": {
@@ -45,7 +45,7 @@
         "doctrine/orm": "^3.8",
         "phil/privacy-bundle": "^0.6@dev",
         "phil/reservation": "^0.1@dev",
-        "phil/ux-kit": ">=0.5.0-alpha <1.0",
+        "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
         "phpunit/phpunit": "^13.4",
         "symfony/browser-kit": "^8.2.2",
         "symfony/cache": "^8.2.2",
@@ -61,14 +61,14 @@
         "symfony/scheduler": "^8.2",
         "symfony/translation": "^8.2",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-twig-component": "^3.9",
+        "symfony/ux-twig-component": "^3.9.1",
         "symfony/yaml": "^8.2"
     },
     "suggest": {
         "doctrine/orm": "To add the tables of the escape rooms to the schema the ORM generates, and so to the migrations",
         "phil/privacy-bundle": "To export and erase a member's games, results, bookings and screen messages with the rest of their account",
         "phil/reservation": "To book the sessions of the rooms as intervals of a bookable resource, kept in Doctrine DBAL",
-        "phil/ux-kit": "For the recipes Card, Badge, Button, Alert and Celebration the screens are built of, through the Symfony UX Toolkit",
+        "phil/ux-kit-bundle": "For the recipes Card, Badge, Button, Alert and Celebration the screens are built of, through the Symfony UX Toolkit",
         "symfony/console": "For the command that ends the games whose countdown reached zero",
         "symfony/mercure-bundle": "For the hub the hint screen is told of each move of the console",
         "symfony/rate-limiter": "To limit the guesses of a team across the processes of the application",
@@ -91,7 +91,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.3.x-dev"
+            "dev-main": "0.5.x-dev"
         }
     }
 }
