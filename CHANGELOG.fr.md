@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=943d6c2a59d9a95de4db2034ca061abf855796e99b59734afb6c2439fb20124c -->
+<!-- phil-dev source-sha256=5643b7ea4a1f88df063de3f504f64c6465e5dde52dc261065e0981ab0e1739bd -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `tilttek/escape-room-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.1-alpha - 2026-12-22
+
+### Modifié
+
+- La console suit les nouveaux `Button` et `Alert` de `phil/ux-kit-bundle` : le bouton qui met fin à la partie et le
+  refus d'un geste sont en `danger`, qui remplace `destructive` ; le refus, rendu avec la page, n'a plus de rôle live.
+- Le classement a un budget de requêtes dans les tests : une seule, quel que soit le nombre d'équipes. Les exigences
+  de développement prennent `phil/dev-tools` 0.9, qui les compte.
+
+### Corrigé
+
+- L'échéance d'une partie est juste autour d'un changement d'heure, quand l'horloge est dans un fuseau qui en a un :
+  l'écart était d'une heure.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.5.0-alpha - 2026-12-18
 

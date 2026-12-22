@@ -6,6 +6,27 @@ All notable changes to `tilttek/escape-room-bundle` will be documented in this f
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.1-alpha - 2026-12-22
+
+### Changed
+
+- The console follows the new `Button` and `Alert` of `phil/ux-kit-bundle`: the button that ends the game and the
+  refusal of a move are in `danger`, which replaces `destructive`; the refusal, rendered with the page, no longer has a
+  live role.
+- The leaderboard has a budget of queries in the tests: one, whatever the number of teams. The development
+  requirements take `phil/dev-tools` 0.9, which counts them.
+
+### Fixed
+
+- The deadline of a game is right around a change of time, when the clock runs in a timezone that has one: it was an
+  hour off.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.5.0-alpha - 2026-12-18
 
 Requires the next minor version of `tilttek/escape-room`, which brings the options of a puzzle and the time to set a
