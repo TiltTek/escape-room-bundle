@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=5643b7ea4a1f88df063de3f504f64c6465e5dde52dc261065e0981ab0e1739bd -->
+<!-- phil-dev source-sha256=7f54c759b3a92b2c8c8cfcffa9b3039cf02f7b633c2eaa305654231dc2513e66 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `tilttek/escape-room-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les identifiants à `utf8mb4_bin` et garde chaque ligne. Elle s'arrête si une table contient deux identifiants
+qui ne diffèrent que par des espaces finales. Voir [Mettre à niveau](doc/fr/upgrading.md#la-collation-des-identifiants).
+Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, les parties, résultats et réservations de l'équipe `ann` ne sont plus lus, exportés ni effacés
+  comme ceux d'`Ann` ou d'`ánn`, et les places de deux séances dont les identifiants diffèrent par la casse ne sont plus
+  comptées ensemble : les tables prenaient la collation par défaut du serveur, qui ignore la casse et les accents.
+  `EscapeRoomTables::configure()` prend la plateforme de la connexion, que l'écouteur de schéma donne.
+- Sur MySQL et MariaDB, les parties et les réservations d'une équipe ou d'une séance ne sont plus pris pour ceux d'un
+  identifiant qui ne diffère que par des espaces finales, que ces bases ignorent : les longueurs sont comparées aussi.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
 
 ## 0.5.1-alpha - 2026-12-22
 
