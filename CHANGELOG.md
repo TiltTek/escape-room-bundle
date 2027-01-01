@@ -6,6 +6,21 @@ All notable changes to `tilttek/escape-room-bundle` will be documented in this f
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.7.0-alpha - 2027-01-01
+
+### Added
+
+- `GameDesk::withoutPuzzles()`: a game read without its puzzles when the catalog changed since, and
+  `GameRecord::$deadline`. See [Upgrading](doc/upgrading.md#a-game-store-of-your-own) for a `GameStore` of your own.
+
+### Fixed
+
+- A team takes its result off the public leaderboard even when the room, a puzzle or a hint of its game left the
+  catalog: `GameDesk::consent($id, false)` failed to read the game, its page answered 404, and the result stayed public.
+  The page of such a game now says where the result stands, with the button that takes it off.
+- The documentation installs the recipes of the kit one at a time, and says that `symfony/http-client` is needed: its
+  command named several at once, which `ux:install` refuses.
+
 ## 0.6.0-alpha - 2026-12-29
 
 **When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which

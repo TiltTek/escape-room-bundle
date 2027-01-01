@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7f54c759b3a92b2c8c8cfcffa9b3039cf02f7b633c2eaa305654231dc2513e66 -->
+<!-- phil-dev source-sha256=65701898a073aa990bada075539566ca249ac231affc3ca403bb0cbe5e530823 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,22 @@
 Tous les changements notables de `tilttek/escape-room-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.7.0-alpha - 2027-01-01
+
+### Ajouté
+
+- `GameDesk::withoutPuzzles()` : une partie lue sans ses énigmes quand le catalogue a changé depuis, et
+  `GameRecord::$deadline`. Voir [Mettre à niveau](doc/fr/upgrading.md#un-magasin-de-parties-à-vous) pour un
+  `GameStore` à vous.
+
+### Corrigé
+
+- Une équipe retire son résultat du classement public même si la salle, une énigme ou un indice de sa partie a quitté le
+  catalogue : `GameDesk::consent($id, false)` n'arrivait pas à lire la partie, sa page répondait 404, et le résultat
+  restait public. La page d'une telle partie dit maintenant où en est le résultat, avec le bouton qui le retire.
+- La documentation installe les recettes du kit une à la fois, et dit que `symfony/http-client` est nécessaire : sa
+  commande en nommait plusieurs, ce que `ux:install` refuse.
 
 ## 0.6.0-alpha - 2026-12-29
 
